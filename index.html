@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Альберту 18</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0d1b24;
+  --bg-2:#122430;
+  --ink:#e9eeec;
+  --ink-dim:#9fb0b4;
+  --gold:#c9a227;
+  --gold-soft:#e0bd4a;
+  --rule:rgba(233,238,236,.12);
+  --display:"Bricolage Grotesque", system-ui, sans-serif;
+  --body:"Manrope", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:40;height:68px;display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:0 clamp(20px,5vw,72px);backdrop-filter:blur(14px);
+  background:linear-gradient(to bottom,rgba(13,27,36,.86),rgba(13,27,36,0))}
+.nav a{color:var(--ink);text-decoration:none}
+.nav__mark{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:19px;white-space:nowrap}
+.nav__links{display:flex;gap:26px;font-size:14px}
+.nav__links a{color:var(--ink-dim);transition:color .25s}
+.nav__links a:hover{color:var(--gold-soft)}
+@media(max-width:760px){.nav__links{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100dvh;display:grid;align-items:end;overflow:hidden}
+.hero__media{position:absolute;inset:0}
+/* 88% 53% keeps head + torso framed: the subject sits right-of-centre and low
+   in the source photo, so a plain centre crop is mostly empty wall */
+/* The source is 960x1280, so a full-bleed hero already upscales it past 1:1.
+   Nothing can add back detail, so the gains here are: less zoom magnification
+   (1.03 not 1.06), a contrast/saturation nudge for perceived crispness, and a
+   lighter scrim over the subject. */
+.hero__media img{width:100%;height:100%;object-fit:cover;object-position:88% 53%;
+  filter:contrast(1.09) saturate(1.06) brightness(1.03);
+  transform:scale(1.03);animation:slowzoom 18s ease-out forwards}
+@keyframes slowzoom{to{transform:scale(1)}}
+/* stays heavy at the bottom, where the headline sits, and thins out across the
+   middle and top, where Albert actually is */
+.hero__scrim{position:absolute;inset:0;background:
+  linear-gradient(to top,rgba(13,27,36,.95) 9%,rgba(13,27,36,.72) 26%,rgba(13,27,36,.26) 58%,rgba(13,27,36,.4) 100%)}
+.hero__inner{position:relative;z-index:2;padding-bottom:clamp(48px,9vh,110px);
+  display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}
+.hero h1{font-family:var(--display);font-weight:800;letter-spacing:-.045em;line-height:.9;
+  font-size:clamp(2.9rem,10.5vw,8.5rem)}
+.hero h1 em{font-style:normal;color:var(--gold);display:block}
+.hero p{margin-top:22px;max-width:36ch;color:var(--ink-dim);font-size:clamp(1.02rem,1.5vw,1.18rem)}
+@media(max-width:820px){.hero__inner{grid-template-columns:1fr}}
+
+/* ---------- roll call ---------- */
+.roll{padding:clamp(56px,10vh,110px) clamp(20px,5vw,72px) clamp(10px,2vh,24px)}
+.roll__label{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.roll__names{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 12px}
+.roll__names a{font-family:var(--display);font-weight:600;letter-spacing:-.02em;
+  font-size:clamp(1.05rem,2.4vw,1.7rem);text-decoration:none;color:var(--ink);
+  border:1px solid var(--rule);padding:7px 16px;border-radius:2px;
+  transition:border-color .25s,color .25s,background .25s}
+.roll__names a:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,162,39,.08)}
+
+/* ---------- greeting chapters ---------- */
+.greets{padding:clamp(40px,7vh,80px) clamp(20px,5vw,72px) 0}
+.ch{padding:clamp(56px,11vh,130px) 0;border-top:1px solid var(--rule)}
+.ch:first-of-type{border-top:0}
+.ch__head{display:flex;align-items:center;gap:20px}
+.ch__num{font-size:13px;letter-spacing:.14em;color:var(--gold);white-space:nowrap}
+.ch__head h2{font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:1;
+  font-size:clamp(1.9rem,4.6vw,3.2rem);white-space:nowrap;min-width:0}
+/* the gold hairline running off toward the edge is the signature of this style */
+.ch__head::after{content:"";height:1px;flex:1;background:linear-gradient(to right,var(--gold),rgba(201,162,39,0))}
+
+.ch__body{margin-top:clamp(28px,5vh,52px);display:grid;gap:clamp(20px,3.4vw,44px);
+  grid-template-columns:5fr 7fr;align-items:start}
+.ch--flip .ch__body{grid-template-columns:7fr 5fr}
+.ch--flip .vid{order:2}
+/* solo video, no photos alongside: hold it to a calm centred column instead of
+   letting a 9:16 card stretch across the whole row */
+.ch__body--solo{grid-template-columns:1fr;justify-items:center}
+.ch__body--solo .vid{width:min(100%,380px)}
+/* landscape/wide clips need more width than the 380px portrait cap or they
+   end up as a tiny letterboxed strip */
+.ch__body--solo .vid--land{width:min(100%,640px)}
+@media(max-width:860px){
+  .ch__body,.ch--flip .ch__body{grid-template-columns:1fr}
+  .ch--flip .vid{order:0}
+}
+
+/* ---------- video card ---------- */
+.vid{position:relative;overflow:hidden;background:var(--bg-2);cursor:pointer;border:1px solid var(--rule)}
+/* --ar carries each clip's real aspect so nothing is letterboxed or over-cropped */
+.vid__media{position:relative;aspect-ratio:var(--ar,9/16);background:var(--bg-2)}
+.vid__media img,.vid__media video{width:100%;height:100%;object-fit:cover;display:block}
+.vid__media img{filter:brightness(.74);transition:transform .7s cubic-bezier(.16,1,.3,1),filter .5s}
+.vid:hover .vid__media img{transform:scale(1.04);filter:brightness(.88)}
+/* fullscreen uses the video's real aspect instead of the card's cover-crop,
+   so nothing gets cut off once it fills the screen */
+.vid__media video:fullscreen{object-fit:contain;background:#000}
+.vid__media video:-webkit-full-screen{object-fit:contain;background:#000}
+.vid__play{position:absolute;top:18px;left:18px;width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(233,238,236,.14);border:1px solid rgba(233,238,236,.3);
+  backdrop-filter:blur(8px);font-size:18px;color:#fff;transition:background .3s,color .3s,border-color .3s;
+  pointer-events:none}
+.vid:hover .vid__play{background:var(--gold);color:#0d1b24;border-color:var(--gold)}
+.vid__label{position:absolute;left:0;right:0;bottom:0;padding:20px 22px;display:flex;
+  justify-content:space-between;align-items:flex-end;gap:14px;pointer-events:none;
+  background:linear-gradient(to top,rgba(13,27,36,.92),transparent)}
+.vid__label strong{font-family:var(--display);font-weight:600;font-size:1.02rem;letter-spacing:-.02em}
+.vid__label span{color:var(--gold);font-size:14px;white-space:nowrap}
+.vid.is-playing .vid__play,.vid.is-playing .vid__label{display:none}
+
+/* ---------- photos beside a video ---------- */
+.shots{display:grid;gap:clamp(14px,2vw,20px);grid-template-columns:repeat(6,1fr);align-content:start}
+.shots figure{position:relative;overflow:hidden;cursor:zoom-in;border:1px solid var(--rule)}
+.shots img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.16,1,.3,1),filter .5s;
+  filter:brightness(.86)}
+.shots figure:hover img{transform:scale(1.04);filter:brightness(1)}
+.sh-tall{grid-column:span 3;aspect-ratio:3/4}
+.sh-wide{grid-column:span 3;aspect-ratio:4/3}
+.sh-full{grid-column:span 6;aspect-ratio:16/9}
+@media(max-width:560px){
+  .sh-tall,.sh-wide{grid-column:span 6}
+  .ch__head h2{white-space:normal;line-height:1.05}
+}
+
+/* ---------- personal timeline ---------- */
+.tl{padding:clamp(70px,12vh,150px) 0 0;border-top:1px solid var(--rule)}
+.tl__head{max-width:60ch}
+.tl__label{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.tl__head h2{margin-top:16px;font-family:var(--display);font-weight:800;letter-spacing:-.04em;line-height:1;
+  font-size:clamp(2.2rem,6vw,4.4rem)}
+.tl__head p{margin-top:18px;color:var(--ink-dim);max-width:46ch}
+
+.tl__item{padding:clamp(48px,9vh,110px) 0;border-top:1px solid var(--rule)}
+.tl__item:first-of-type{margin-top:clamp(40px,7vh,80px)}
+.tl__year{display:flex;align-items:center;gap:18px;font-family:var(--display);font-weight:600;
+  font-size:clamp(1.5rem,3.4vw,2.4rem);color:var(--gold);letter-spacing:-.02em}
+.tl__year::after{content:"";height:1px;flex:1;background:linear-gradient(to right,var(--gold),rgba(201,162,39,0))}
+.tl__grid{margin-top:32px;display:grid;gap:clamp(22px,4vw,52px);grid-template-columns:5fr 7fr;align-items:center}
+.tl__item--flip .tl__grid{grid-template-columns:7fr 5fr}
+.tl__item--flip .tl__text{order:2}
+.tl__grid h3{font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:1.06;
+  font-size:clamp(1.6rem,3.2vw,2.5rem)}
+.tl__grid p{margin-top:16px;color:var(--ink-dim);max-width:50ch}
+.tl__pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tl__pair figure{overflow:hidden;cursor:zoom-in;border:1px solid var(--rule)}
+.tl__pair figure:last-child{margin-top:clamp(20px,5vw,60px)}
+.tl__pair img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:brightness(.86);
+  transition:transform .7s cubic-bezier(.16,1,.3,1),filter .5s}
+.tl__pair figure:hover img{transform:scale(1.04);filter:brightness(1)}
+.tl__single figure{overflow:hidden;cursor:zoom-in;border:1px solid var(--rule)}
+.tl__single img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:brightness(.86);
+  transition:transform .7s cubic-bezier(.16,1,.3,1),filter .5s}
+.tl__single figure:hover img{transform:scale(1.04);filter:brightness(1)}
+/* four photos, flush against each other (no gap, no captions) - text for
+   this chapter lives separately in .tl__text--small next to the grid */
+.tl__quad{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+.tl__quad--three{grid-template-columns:repeat(3,1fr)}
+.tl__quad figure{overflow:hidden;cursor:zoom-in}
+.tl__quad img{width:100%;aspect-ratio:1;object-fit:cover;filter:brightness(.86);display:block;
+  transition:transform .7s cubic-bezier(.16,1,.3,1),filter .5s}
+.tl__quad figure:hover img{transform:scale(1.04);filter:brightness(1)}
+/* standalone full-width row (no tl__grid parent), so it needs its own
+   top margin to match the rhythm tl__grid normally provides */
+.tl__quad--full{margin-top:clamp(22px,4vw,52px)}
+.tl__text--after-quad{margin-top:clamp(18px,3vw,32px);max-width:60ch}
+.tl__text--small p{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:700;line-height:1.3;color:var(--ink)}
+/* fills the whole text column instead of sitting as a modest line inside it */
+.tl__text--huge p{font-size:clamp(2.6rem,5.5vw,4.6rem);font-weight:800;line-height:1.02;
+  letter-spacing:-.02em;color:var(--ink)}
+@media(max-width:860px){
+  .tl__grid,.tl__item--flip .tl__grid{grid-template-columns:1fr}
+  .tl__item--flip .tl__text{order:0}
+  .tl__pair figure:last-child{margin-top:0}
+}
+
+/* ---------- full bleed moment ---------- */
+.bleed{position:relative;min-height:82vh;display:grid;align-items:end;overflow:hidden;
+  margin:clamp(40px,8vh,90px) 0}
+.bleed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bleed__scrim{position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(13,27,36,.94),rgba(13,27,36,.12) 62%)}
+.bleed__inner{position:relative;z-index:2;padding:0 clamp(20px,5vw,72px) clamp(44px,8vh,96px);max-width:860px}
+.bleed h3{margin-top:14px;font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:1.05;
+  font-size:clamp(1.8rem,4.6vw,3.4rem)}
+.bleed p{margin-top:16px;font-size:clamp(1rem,1.6vw,1.15rem);color:#c6d2d4;max-width:48ch}
+
+/* ---------- closing ---------- */
+.close{padding:clamp(80px,14vh,170px) clamp(20px,5vw,72px) clamp(60px,9vh,110px);border-top:1px solid var(--rule)}
+.close__grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.close blockquote{font-family:var(--display);font-weight:600;letter-spacing:-.02em;line-height:1.2;
+  font-size:clamp(1.3rem,2.6vw,2.1rem);max-width:36ch}
+.close blockquote em{font-style:normal;color:var(--gold)}
+.close__by{margin-top:26px;color:var(--ink-dim);font-size:clamp(1.05rem,1.8vw,1.25rem)}
+.final-line{text-align:center;font-family:var(--display);color:var(--gold);
+  font-weight:800;letter-spacing:-.02em;line-height:1;font-size:clamp(2.6rem,7.5vw,5.8rem)}
+.final-sub{text-align:center;padding:0 clamp(20px,5vw,72px) clamp(30px,5vh,56px);margin-top:clamp(10px,2vh,18px);
+  font-family:var(--display);color:var(--ink);font-weight:800;letter-spacing:-.01em;line-height:1;
+  font-size:clamp(1.4rem,4vw,2.6rem)}
+.close__shot{overflow:hidden;border:1px solid var(--rule)}
+/* forbes.png is a square (1254x1254) cover; match the box to that exact
+   ratio so cover has nothing left to crop, the whole cover stays visible */
+.close__shot img{width:100%;aspect-ratio:1;object-fit:cover;filter:brightness(.88)}
+@media(max-width:860px){.close__grid{grid-template-columns:1fr}}
+
+.foot{padding:0 clamp(20px,5vw,72px) 64px;color:var(--ink-dim);font-size:14px;display:flex;justify-content:space-between;
+  gap:20px;flex-wrap:wrap}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(8,17,23,.95);display:none;place-items:center;padding:24px}
+.lb.open{display:grid}
+.lb img{max-width:min(1200px,94vw);max-height:88vh;width:auto;object-fit:contain}
+.lb__close{position:absolute;top:18px;right:20px;background:none;border:1px solid rgba(233,238,236,.4);
+  color:var(--ink);font:inherit;font-size:14px;padding:8px 15px;cursor:pointer;border-radius:2px;
+  transition:background .25s,border-color .25s,color .25s}
+.lb__close:hover{background:var(--gold);border-color:var(--gold);color:#0d1b24}
+
+/* ---------- reveal ----------
+   Content is visible by default. The .js-reveal class is added by the head
+   script only when the browser can actually animate it in, so a failed script
+   or an old browser can never leave the page blank. */
+.js-reveal [data-reveal]{opacity:0;transform:translateY(26px);
+  transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.js-reveal [data-reveal].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .js-reveal [data-reveal]{opacity:1;transform:none;transition:none}
+  .hero__media img{animation:none;transform:none}
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+<script>
+/* runs before paint: opt into the entrance animation only if it can be driven */
+(function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduced && 'IntersectionObserver' in window){
+    document.documentElement.className += ' js-reveal';
+  }
+})();
+</script>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav__mark" href="#top">Альберт 18</a>
+  <div class="nav__links">
+    <a href="#greets">Поздравления</a>
+    <a href="#tl">Наша история</a>
+    <a href="#close">Финал</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero__media">
+    <img src="albert-hero.png" alt="Альберт">
+  </div>
+  <div class="hero__scrim"></div>
+  <div class="wrap hero__inner">
+    <div>
+      <h1>Альберту<em>восемнадцать</em></h1>
+      <p>Семнадцать человек записали видео и собрали фотографии. Всё это лежит здесь, на одной странице, и никуда не денется.</p>
+    </div>
+  </div>
+</header>
+
+<section class="wrap roll">
+  <div class="roll__label">Кто записался</div>
+  <nav class="roll__names">
+    <a href="#p1">Александр Юрьевич</a>
+    <a href="#p2">Арина</a>
+    <a href="#p3">Елена Аркадьевна</a>
+    <a href="#p4">Инна</a>
+    <a href="#p5">Соня</a>
+    <a href="#p6">Шамиль</a>
+    <a href="#p7">Амелия и Артур</a>
+    <a href="#p8">Белла</a>
+    <a href="#p9">Диана</a>
+    <a href="#p10">Эля</a>
+    <a href="#p11">Лиля</a>
+    <a href="#p12">Лиза</a>
+    <a href="#p13">Маша</a>
+    <a href="#p14">Миша</a>
+    <a href="#p15">Семья Нехай</a>
+    <a href="#p16">Юлия Александровна</a>
+    <a href="#p17">Иван и Оксана</a>
+  </nav>
+</section>
+
+<main class="wrap greets" id="greets">
+
+  <!-- ============ 01 Александр ============ -->
+  <section class="ch" id="p1" data-reveal>
+    <div class="ch__head">
+      <span class="ch__num">01</span>
+      <h2>Александр Юрьевич</h2>
+    </div>
+    <div class="ch__body ch__body--solo">
+      <div class="vid" style="--ar:9/16" data-video="aleksandr.mp4">
+        <div class="vid__media">
+          <img src="aleksandr-poster.jpg" alt="Кадр из видеопоздравления Александра">
+          <span class="vid__play" aria-hidden="true">&#9654;</span>
+          <span class="vid__label"><strong>Видеопоздравление</strong><span>1:17</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 Арина ============ -->
+  <section class="ch ch--flip" id="p2" data-reveal>
+    <div class="ch__head">
+      <span class="ch__num">02</span>
+      <h2>Арина</h2>
+    </div>
+    <div class="ch__body">
+      <!-- снято горизонтально, 1280x960 -->
+      <div class="vid" style="--ar:4/3" data-video="arina.mp4">
+        <div class="vid__media">
+          <img src="arina-poster.jpg" alt="Кадр из видеопоздравления Арины">
+          <span class="vid__play" aria-hidden="true">&#9654;</span>
+          <span class="vid__label"><strong>Видеопоздравление</strong><span>0:25</span></span>
+        </div>
+      </div>
+      <div class="shots">
+        <figure class="sh-tall"><img src="arina.jpg" alt="Арина и Альберт"></figure>
+        <figure class="sh-wide"><img src="arina-2.jpg" alt="Арина и Альберт"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 Елена ============ -->
+  <section class="ch" id="p3" data-reveal>
+    <div class="ch__head">
+      <span class="ch__num">03</span>
+      <h2>Елена Аркадьевна</h2>
+    </div>
+    <div class="ch__body ch__body--solo">
+      <div class="vid" style="--ar:464/848" data-video="elena.mp4">
+        <div class="vid__media">
+          <img src="elena-poster.jpg" alt="Кадр из видеопоздравления Елены">
+          <span class="vid__play" aria-hidden="true">&#9654;</span>
+          <span class="vid__label"><strong>Видеопоздравление</strong><span>1:06</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 Инна ============ -->
+  <section class="ch ch--flip" id="p4" data-reveal>
+    <div class="ch__head">
+      <span class="ch__num">04</span>
+      <h2>Инна</h2>
+    </div>
+    <div class="ch__body">
+      <div class="vid" style="--ar:9/16" data-video="inna.mp4">
+        <div class="vid__media">
+          <img src="inna-poster.jpg" alt="Кадр из видеопоздравления Инны">
+          <span class="vid__play" aria-hidden="true">&#9654;</span>
+          <span class="vid__label"><strong>Видеопоздравление</strong><span>0:50</span></span>
+        </div>
+      </div>
+      <div class="shots">
+        <figure class="sh-tall"><img src="inna.jpg" alt="Инна и Альберт"></figure>
+        <figure class="sh-wide"><img src="inna-2.jpg" alt="Инна и Альберт"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 Соня ============ -->
+  <section class="ch" id="p5" data-reveal>
+    <div class="ch__head">
+      <span class="ch__num">05</span>
+      <h2>Соня</h2>
+    </div>
+    <div class="ch__body ch__body--solo">
+      <div class="vid" style="--ar:9/16" data-video="sonya.mp4">
+        <div class="vid__media">
+          <img src="sonya-poster.jpg" alt="Кадр из видеопоздравления Сони">
+          <span class="vid__play" aria-hidden="true">&#9654;</span>
+          <span class="vid__label"><strong>Видеопоздравление</strong><span>0:43</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 Шамиль: две записи ============ -->
+  <section class="ch ch--flip" id="p6" data-reveal>
+    <div class="ch__head">
+      <span class="ch__num">06</span>
+      <h2>Шамиль</h2>
+    </div>
+    <div class="ch__body">
+      <div class="vid" style="--ar:9/16" data-video="shamil.mp4">
+        <div class="vid__media">
+          <img src="shamil-poster.jpg" alt="Кадр из видеопоздравления Шамиля">
+          <span class="vid__play" aria-hidden="true">&#9654;</span>
+          <span class="vid__label"><strong>Видеопоздравление</strong><span>0:17</span></span>
+        </div>
+      </div>
+      <!-- вторая запись, с тренировки, почти квадратный кадр 1232x1264 -->
+      <div class="vid" style="--ar:1232/1264" data-video="shamil-training.mp4">
+        <div class="vid__media">
+          <img src="shamil-training-poster.jpg" alt="Кадр из видео с тренировки">
+          <span class="vid__play" aria-hidden="true">&#9654;</span>
+          <span class="vid__label"><strong>С тренировки</strong><span>0:23</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 Амелия и Артур ============ -->
+  <section class="ch" id="p7" data-reveal>
+    <div class="ch__head">
+      <span class="ch__num">07</span>
+      <h2>Амелия и Артур</h2>
+    </div>
+    <div class="ch__body ch__body--solo">
+      <div class="vid vid--land" style="--ar:16/9" data-video="ameliaartur.mp4">
+        <div class="vid__media">
+          <img src="ameliaartur-poster.jpg" alt="Видеопоздравление от Амелии и Артура">
+          <span class="vid__play" aria-hidden="true">&#9654;</span>
+          <span class="vid__label"><strong>Видеопоздравление</strong><span>0:11</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08 Белла ============ -->
+  <section class="ch" id="p8" data-reveal>
+    <div class="ch__head">
+      <span class="ch__num">08</span>
+      <h2>Белла</h2>
+    </div>
+    <div class="ch__body ch__body--solo">
+      <div class="vid" style="--ar:464/848" data-video="bella.mp4">
+        <div class="vid__media">
+          <img src="bella-poster.jpg" alt="Видеопоздравление от Беллы">
+          <span class="vid__play" aria-hidden="true">&#9654;</span>
+          <span class="vid__label"><strong>Видеопоздравление</strong><span>0:09</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 09 Диана ============ -->
+  <section class="ch" id="p9" data-reveal>
+    <div class="ch__head">
+      <span class="ch__num">09</span>
+      <h2>Диана</h2>
+    </div>
+    <div class="ch__body ch__body--solo">
+      <div class="vid vid--land" style="--ar:16/9" data-video="diana.mp4">
+        <div class="vid__media">
+          <img src="diana-poster.jpg" alt="Видеопоздравление от Дианы">
+          <span class="vid__play" aria-hidden="true">&#9654;</span>
+          <span class="vid__label"><strong>Видеопоздравление</strong><span>0:36</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10 Эля ============ -->
+  <section class="ch" id="p10" data-reveal>
+    <div class="ch__head">
+      <span class="ch__num">10</span>
+      <h2>Эля</h2>
+    </div>
+    <div class="ch__body ch__body--solo">
+      <!-- 960x1280, ближе к 3:4, чем к обычным 9:16 -->
+      <div class="vid" style="--ar:960/1280" data-video="elya.mp4">
+        <div class="vid__media">
+          <img src="elya-poster.jpg" alt="Видеопоздравление от Эли">
+          <span class="vid__play" aria-hidden="true">&#9654;</span>
+          <span class="vid__label"><strong>Видеопоздравление</strong><span>0:43</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11 Лиля ============ -->
+  <section class="ch" id="p11" data-reveal>
+    <div class="ch__head">
+      <span class="ch__num">11</span>
+      <h2>Лиля</h2>
+    </div>
+    <div class="ch__body ch__body--solo">
+      <div class="vid vid--land" style="--ar:16/9" data-video="lilya.mp4">
+        <div class="vid__media">
+          <img src="lilya-poster.jpg" alt="Видеопоздравление от Лили">
+          <span class="vid__play" aria-hidden="true">&#9654;</span>
+          <span class="vid__label"><strong>Видеопоздравление</strong><span>0:33</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12 Лиза ============ -->
+  <section class="ch" id="p12" data-reveal>
+    <div class="ch__head">
+      <span class="ch__num">12</span>
+      <h2>Лиза</h2>
+    </div>
+    <div class="ch__body ch__body--solo">
+      <div class="vid vid--land" style="--ar:16/9" data-video="liza.mp4">
+        <div class="vid__media">
+          <img src="liza-poster.jpg" alt="Видеопоздравление от Лизы">
+          <span class="vid__play" aria-hidden="true">&#9654;</span>
+          <span class="vid__label"><strong>Видеопоздравление</strong><span>0:36</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 13 Маша ============ -->
+  <section class="ch" id="p13" data-reveal>
+    <div class="ch__head">
+      <span class="ch__num">13</span>
+      <h2>Маша</h2>
+    </div>
+    <div class="ch__body ch__body--solo">
+      <div class="vid" style="--ar:9/16" data-video="masha.mp4">
+        <div class="vid__media">
+          <img src="masha-poster.jpg" alt="Видеопоздравление от Маши">
+          <span class="vid__play" aria-hidden="true">&#9654;</span>
+          <span class="vid__label"><strong>Видеопоздравление</strong><span>4:28</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 14 Миша ============ -->
+  <section class="ch" id="p14" data-reveal>
+    <div class="ch__head">
+      <span class="ch__num">14</span>
+      <h2>Миша</h2>
+    </div>
+    <div class="ch__body ch__body--solo">
+      <div class="vid" style="--ar:464/848" data-video="misha.mp4">
+        <div class="vid__media">
+          <img src="misha-poster.jpg" alt="Видеопоздравление от Миши">
+          <span class="vid__play" aria-hidden="true">&#9654;</span>
+          <span class="vid__label"><strong>Видеопоздравление</strong><span>0:13</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 15 Семья Нехай ============ -->
+  <section class="ch" id="p15" data-reveal>
+    <div class="ch__head">
+      <span class="ch__num">15</span>
+      <h2>Семья Нехай</h2>
+    </div>
+    <div class="ch__body ch__body--solo">
+      <!-- 640x320, очень широкий кадр, 2:1 -->
+      <div class="vid vid--land" style="--ar:2/1" data-video="nehaifamily.mp4">
+        <div class="vid__media">
+          <img src="nehaifamily-poster.jpg" alt="Видеопоздравление от семьи Нехай">
+          <span class="vid__play" aria-hidden="true">&#9654;</span>
+          <span class="vid__label"><strong>Видеопоздравление</strong><span>1:36</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 16 Юлия Александровна ============ -->
+  <section class="ch" id="p16" data-reveal>
+    <div class="ch__head">
+      <span class="ch__num">16</span>
+      <h2>Юлия Александровна</h2>
+    </div>
+    <div class="ch__body ch__body--solo">
+      <div class="vid vid--land" style="--ar:1596/898" data-video="yuliaalexandrovna.mp4">
+        <div class="vid__media">
+          <img src="yuliaalexandrovna-poster.jpg" alt="Видеопоздравление от Юлии Александровны">
+          <span class="vid__play" aria-hidden="true">&#9654;</span>
+          <span class="vid__label"><strong>Видеопоздравление</strong><span>0:59</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 17 Иван и Оксана ============ -->
+  <section class="ch" id="p17" data-reveal>
+    <div class="ch__head">
+      <span class="ch__num">17</span>
+      <h2>Иван и Оксана</h2>
+    </div>
+    <div class="ch__body ch__body--solo">
+      <div class="vid" style="--ar:464/848" data-video="ivanoksana.mp4">
+        <div class="vid__media">
+          <img src="ivanoksana-poster.jpg" alt="Видеопоздравление от Ивана и Оксаны">
+          <span class="vid__play" aria-hidden="true">&#9654;</span>
+          <span class="vid__label"><strong>Видеопоздравление</strong><span>2:02</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= ЛИЧНАЯ ХРОНОЛОГИЯ ================= -->
+<section class="tl" id="tl">
+  <div class="wrap">
+    <div class="tl__head" data-reveal>
+      <div class="tl__label">Наша история</div>
+      <h2>А теперь моя часть</h2>
+      <p>Проекты, поездки, мероприятия и просто дни, которые мы вписали друг другу в биографию.</p>
+    </div>
+
+    <!-- ТЕКСТ: заглушка, автор впишет свой. Фотографии настоящие. -->
+    <article class="tl__item" data-reveal>
+      <div class="tl__year">Уроки вместе</div>
+      <div class="tl__grid">
+        <div class="tl__text tl__text--small">
+          <p>Когда шутили и смеялись, готовились и показывали результат, помогали и мешали друг другу. Круглые отличники у Людмилы Анатольевны по неясным причинам</p>
+        </div>
+        <div class="tl__quad">
+          <figure><img src="classes-1.jpg" alt="Шапка из фольги на уроке"></figure>
+          <figure><img src="classes-2.jpg?v=2" alt="Компьютерный класс, наушники с микрофоном"></figure>
+          <figure><img src="classes-3.jpg" alt="Смотрят в потолок вместо доски"></figure>
+          <figure><img src="classes-4.jpg?v=2" alt="Разрисованное на уроке лицо"></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="tl__item tl__item--flip" data-reveal>
+      <div class="tl__year">Удачные кадры</div>
+      <!-- full-width row, not the usual text+photo tl__grid split, so each
+           of the 3 photos gets much more room than sharing the 7fr column -->
+      <div class="tl__quad tl__quad--three tl__quad--full">
+        <figure><img src="img-1604.jpg" alt="Альберт с друзьями"></figure>
+        <figure><img src="moment-1.jpg" alt="Альберт в прыжке в дверном проёме"></figure>
+        <figure><img src="moment-2.jpg" alt="Альберт с ботинками у лица"></figure>
+      </div>
+      <div class="tl__text tl__text--small tl__text--after-quad">
+        <p>Артхаус, контузия, доброта и многое другое</p>
+      </div>
+    </article>
+
+    <article class="tl__item" data-reveal>
+      <div class="tl__year">на 50</div>
+      <div class="tl__grid">
+        <div class="tl__text tl__text--huge">
+          <p>Тысяч шагов больше вместе</p>
+        </div>
+        <div class="tl__single">
+          <figure><img src="img-1607.jpg" alt="Альберт с друзьями"></figure>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <section class="bleed" data-reveal>
+    <img src="img-1608.jpg" alt="Альберт с другом">
+    <div class="bleed__scrim"></div>
+    <div class="bleed__inner">
+      <h3>Начало чего-то большого</h3>
+      <p>Плакат сзади показывает наш настрой, но на его месте скоро будет что-то на F</p>
+    </div>
+  </section>
+</section>
+
+<section class="wrap close" id="close">
+  <div class="close__grid">
+    <div>
+      <blockquote data-reveal>Я попросил Бога перенести меня в 2030, и вот что я увидел на первой строчке известного всеми журнала</blockquote>
+      <p class="close__by" data-reveal>сильно я не удивился</p>
+    </div>
+    <div class="close__shot" data-reveal>
+      <img src="forbes.png?v=2" alt="Обложка Forbes">
+    </div>
+  </div>
+</section>
+
+<p class="wrap final-line" data-reveal>Дальше - Больше</p>
+<p class="wrap final-sub" data-reveal>С днем рождения, друг!</p>
+
+<footer class="wrap foot">
+  <span>Собрано друзьями</span>
+  <span>Альберт / 18</span>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+  <button class="lb__close" id="lbClose" type="button">Закрыть</button>
+  <img id="lbImg" alt="">
+</div>
+
+<script>
+(function(){
+  /* ---- reveal on scroll ----
+     threshold 0 so a block taller than the screen shows as soon as it peeks in,
+     and boundingClientRect.top < 0 catches anything already scrolled past when
+     the page opens on an anchor (#tl, #p4), which would otherwise stay at opacity 0. */
+  var reveal = [].slice.call(document.querySelectorAll('[data-reveal]'));
+  if(!document.documentElement.classList.contains('js-reveal')){
+    reveal.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting || e.boundingClientRect.top < 0){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:0, rootMargin:'0px 0px -8% 0px'});
+    reveal.forEach(function(el){ io.observe(el); });
+
+    /* safety net: whatever the observer misses, plain geometry catches */
+    var sweep = function(){
+      for(var i = reveal.length - 1; i >= 0; i--){
+        var el = reveal[i];
+        if(el.classList.contains('in')) { reveal.splice(i,1); continue; }
+        if(el.getBoundingClientRect().top < window.innerHeight * 0.94){
+          el.classList.add('in');
+          io.unobserve(el);
+          reveal.splice(i,1);
+        }
+      }
+    };
+    window.addEventListener('scroll', sweep, {passive:true});
+    window.addEventListener('resize', sweep, {passive:true});
+    window.addEventListener('load', sweep);
+    sweep();
+  }
+
+  /* ---- click poster -> play, straight to fullscreen; only one plays at a time ----
+     The manual fullscreen icon in native video controls uses the card's own
+     object-fit:cover box, which crops the picture once blown up to a screen
+     with a different aspect ratio. Skipping that and requesting fullscreen on
+     the <video> element directly hits the video:fullscreen CSS rule above
+     instead (object-fit:contain), so the whole frame stays visible.
+
+     Once fullscreen, native controls own the interaction everywhere (play/pause
+     button, scrub bar, Escape on desktop, swipe-to-dismiss on iOS) -- that is
+     the one thing every browser already gets right and is reliable to seek.
+     Our click handler only ever does two things: open a fresh video straight
+     into fullscreen, and re-open fullscreen if you tap a card again after
+     leaving it (which used to just silently toggle play/pause inline and
+     never come back). Leaving fullscreen always pauses the clip, so nothing
+     keeps running silently behind the page. */
+  function isFullscreen(el){
+    return document.fullscreenElement === el || document.webkitFullscreenElement === el || !!el.webkitDisplayingFullscreen;
+  }
+  function enterFullscreen(el){
+    try{
+      // webkitEnterFullscreen only exists on iOS Safari's <video> and gives the
+      // real native player (swipe down to dismiss); prefer it there over the
+      // generic Fullscreen API before falling back for every other browser.
+      if(el.webkitEnterFullscreen){ el.webkitEnterFullscreen(); return; }
+      if(el.requestFullscreen){ el.requestFullscreen().catch(function(){}); return; }
+      if(el.webkitRequestFullscreen){ el.webkitRequestFullscreen(); }
+    }catch(e){}
+  }
+
+  document.querySelectorAll('.vid').forEach(function(box){
+    box.addEventListener('click', function(){
+      var existing = box.querySelector('video');
+      if(existing && isFullscreen(existing)) return; // native controls handle everything in fullscreen
+
+      if(existing){
+        // already created, just not fullscreen right now (you left it earlier) -- resume and reopen
+        document.querySelectorAll('.vid.is-playing').forEach(function(other){
+          var v = other.querySelector('video');
+          if(v && v !== existing){ v.pause(); }
+        });
+        existing.play().catch(function(){});
+        enterFullscreen(existing);
+        return;
+      }
+
+      var src = box.dataset.video;
+      if(!src) return;
+      document.querySelectorAll('.vid.is-playing').forEach(function(other){
+        var v = other.querySelector('video');
+        if(v){ v.pause(); }
+      });
+      var media = box.querySelector('.vid__media');
+      var poster = media.querySelector('img');
+      var video = document.createElement('video');
+      video.src = src;
+      video.controls = true; /* the only reliable cross-browser scrub bar + pause button, especially in fullscreen */
+      video.autoplay = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      if(poster){ video.poster = poster.getAttribute('src'); }
+      video.addEventListener('error', function(){
+        box.classList.remove('is-playing');
+        video.remove();
+        if(poster) poster.style.display = '';
+        alert('Видео не найдено: ' + src);
+      });
+      video.addEventListener('play', function(){ box.classList.add('is-playing'); });
+      video.addEventListener('pause', function(){ box.classList.remove('is-playing'); });
+      // leaving fullscreen (Escape on desktop, swipe-down / back on mobile) always
+      // stops playback cleanly instead of leaving it running inline in the background
+      ['fullscreenchange','webkitfullscreenchange'].forEach(function(evt){
+        document.addEventListener(evt, function(){ if(!isFullscreen(video)) video.pause(); });
+      });
+      video.addEventListener('webkitendfullscreen', function(){ video.pause(); });
+      video.addEventListener('loadedmetadata', function(){ enterFullscreen(video); }, {once:true});
+      if(poster) poster.style.display = 'none';
+      media.appendChild(video);
+      box.classList.add('is-playing');
+      enterFullscreen(video); /* fires immediately for browsers that allow it before metadata loads */
+    });
+  });
+
+  /* ---- lightbox for photos ---- */
+  var lb = document.getElementById('lb'),
+      lbImg = document.getElementById('lbImg'),
+      lbClose = document.getElementById('lbClose');
+  document.querySelectorAll('.shots figure, .tl__pair figure, .tl__single figure, .tl__quad figure').forEach(function(fig){
+    fig.addEventListener('click', function(){
+      var img = fig.querySelector('img');
+      if(!img) return;
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || '';
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLb(){
+    lb.classList.remove('open');
+    /* removeAttribute, not src='', which would make the browser re-request the page itself */
+    lbImg.removeAttribute('src');
+    document.body.style.overflow = '';
+  }
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+})();
+</script>
+</body>
+</html>
